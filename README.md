@@ -1,35 +1,21 @@
-# features
-## you can see the ranking in the leaderboard
-![Leaderboard](images/leaderboard.png)
+# TriviaGophers • Standup trivia in Go
 
-## trivia page that displays the question
-![Question Page](images/question_page.png)
+A host runs a question during standup and records winners. A team can return to the leaderboard to see scores across sessions.
 
-## admin page to control the team player  [Work In Progress]
-![Admin Portal](images/admin_portal.png)
+## How it works
 
+[The HTTP handlers](main.go) connect [question retrieval](api/trivia/trivia.go), [score storage](api/db/db.go) and [HTML templates](templates). Look at the [leaderboard](images/leaderboard.png) and [question screen](images/question_page.png) before running the service.
 
-# preliminary requirement
-Have GoLang installed https://golang.org/dl/
+Run `go run .` in a disposable copy and inspect port 8080. Score updates write to local team files, with a hard-coded team in the update path. Trivia retrieval may reach an external service. Use fictional player data.
 
-# commonly used command
-* `go run . ` or `go run main.go` to run the app 
-* `go build <file_you_want_to_build>.go` to build the file, then `./<file_you_built>` to tun the go program directly
+## Offline check
 
-here is a list of other commands
-https://www.ubuntupit.com/go-command-examples-for-aspiring-golang-developers/
+```sh
+go test ./...
+```
 
-# Deployment to Azure
-## pre-requisite: 
-* have docker installed
-* created an account on Docker Hub
-* have access to `MFC-Global-Canada-PRODLNENG-AFF_HD-NonProduction-S1` subscription so you have access to this `cdnii-sandbox-cac-hd-rg` resource group to deploy the app
+## Results and limits
 
-https://semaphoreci.com/community/tutorials/how-to-deploy-a-go-web-application-with-docker
+The admin template rendered through an in-memory HTTP recorder. Checkbox handling passed for empty and nonempty input. The tests do not contact a trivia provider or mutate scores.
 
-steps to push to docker hub:
-https://docs.docker.com/docker-hub/repos/#:~:text=To%20push%20an%20image%20to,docs%2Fbase%3Atesting%20).
-
-
-`docker build -t <your_docker_username>/trivia_gophers -f Dockerfile.production .`
-`docker push <your_docker_username>/trivia_gophers`
+[Screenshots and setup at the original revision](https://github.com/thechenyuzhang/TriviaGophers/blob/be76c02558607fa55f65279d1bc7568233f8369f/README.md)
